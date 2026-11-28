@@ -1,0 +1,266 @@
+/* adhe se jyada config toh chori ka hee hai huehuehue */
+
+
+
+/* IHATEROUNDEDCORNERS */
+#TabsToolbar { display: none !important; }
+#sidebar-panel-header { display: none !important; }
+#sidebar-box { padding-inline-start: 0px !important; }
+
+* { border-radius: 0px !important; }
+/* IHATEROUNDEDCORNERS */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ----------------------------------------------------------------------------------------- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Keep the collapsed sidebar hidden off-screen without shifting page layout */
+
+#sidebar-box {
+
+--sidebar-trigger-width: 15px;
+
+--sidebar-expanded-width: 260px;
+
+
+position: fixed !important;
+
+top: 0 !important;
+
+left: 0 !important;
+
+bottom: 0 !important;
+
+height: 100vh !important;
+
+width: var(--sidebar-expanded-width) !important;
+
+min-width: var(--sidebar-expanded-width) !important;
+
+max-width: var(--sidebar-expanded-width) !important;
+
+
+transform: translateX(-100%) !important;
+
+opacity: 0 !important;
+
+background-color: var(--lwt-sidebar-background-color, var(--toolbar-bgcolor, Field)) !important;
+
+border: none !important;
+
+box-shadow: none !important;
+
+overflow: visible !important;
+
+z-index: 2147483646 !important;
+
+
+transition:
+
+transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+
+opacity 250ms ease,
+
+box-shadow 250ms ease !important;
+
+will-change: transform, opacity;
+
+}
+
+
+/* Invisible hover trigger strip on the left edge when collapsed */
+
+#sidebar-box:not(:hover):not(:focus-within):not([persist="true"]):not([pinned="true"])::before {
+
+content: "" !important;
+
+position: fixed !important;
+
+top: 0 !important;
+
+left: 100% !important; /* Sits right at screen edge 0px since the box is translated -100% */
+
+width: var(--sidebar-trigger-width) !important;
+
+height: 100vh !important;
+
+background: transparent !important;
+
+pointer-events: auto !important;
+
+z-index: 2147483646 !important;
+
+}
+
+
+/* Hide inner sidebar content until expanded */
+
+#sidebar-box:not(:hover):not(:focus-within):not([persist="true"]):not([pinned="true"]) > #sidebar {
+
+opacity: 0 !important;
+
+pointer-events: none !important;
+
+transition: opacity 250ms ease !important;
+
+}
+
+
+/* Hover, focus, or pinned expansion */
+
+#sidebar-box:hover,
+
+#sidebar-box:focus-within,
+
+#sidebar-box[persist="true"],
+
+#sidebar-box[pinned="true"] {
+
+transform: translateX(0) !important;
+
+opacity: 1 !important;
+
+box-shadow: 4px 0 16px rgba(0, 0, 0, 0.35) !important;
+
+}
+
+
+#sidebar-box:hover > #sidebar,
+
+#sidebar-box:focus-within > #sidebar,
+
+#sidebar-box[persist="true"] > #sidebar,
+
+#sidebar-box[pinned="true"] > #sidebar {
+
+opacity: 1 !important;
+
+pointer-events: auto !important;
+
+}
+
+
+/* Hide native sidebar header and splitter */
+
+#sidebar-header,
+
+#sidebar-splitter {
+
+display: none !important;
+
+}
+
+
+
+
+
+
+
+/* ------------------------------------------------------------------------ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Fixed overlay topbar matching the exact sidebar timing & curve */
+#navigator-toolbox {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 2147483647 !important;
+  background-color: var(--toolbox-bgcolor) !important;
+
+  /* 6px invisible trigger strip along the top edge */
+  transform: translateY(calc(-100% + 6px)) !important;
+  opacity: 0 !important;
+
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease,
+    box-shadow 250ms ease !important;
+  will-change: transform, opacity;
+}
+
+/* Slide down on hover, when typing, or when menus/popups are open — NOT on empty new-tab autofocus */
+#navigator-toolbox:hover,
+#navigator-toolbox:has(#urlbar[open]),
+#navigator-toolbox:has(#urlbar[usertyping]),
+#navigator-toolbox:has(panel[open]),
+#navigator-toolbox:has(menupopup[open]) {
+  transform: translateY(0) !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Keep URL bar autocomplete and popup menus above both overlays */
+#urlbar[open],
+panel,
+menupopup {
+  z-index: 2147483647 !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------------------------------------------------------------- */
+
+/* monochrome */
+#nav-bar .webextension-browser-action .toolbarbutton-icon {
+  filter: grayscale(100%) !important;
+  opacity: 0.85 !important;
+}
+
+#nav-bar .webextension-browser-action:hover .toolbarbutton-icon {
+  filter: grayscale(0%) !important;
+  opacity: 1 !important;
+}
